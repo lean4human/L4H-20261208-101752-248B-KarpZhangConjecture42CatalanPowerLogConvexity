@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$a_k(t)=\\frac{(t)_{2k}}{(t+1)_k\\,k!},\\qquad H(t;x)=\\sum_{k\\ge0}h_k a_k(t)x^k.$$",
+      "id": "catalan-power-coefficients",
+      "lean_fragment": "(ascPochhammer ℝ (2 * k)).eval t /\n      ((ascPochhammer ℝ k).eval (t + 1) * (k.factorial : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$h=(h_k)_{k\\ge0}$ is a nonnegative real sequence with at least one nonzero term. It is independent of $\\mu$ and satisfies\n\n$$h_k^2\\le h_{k-1}h_{k+1}\\qquad(k\\ge1).$$",
+      "id": "fixed-log-convex-weights",
+      "lean_fragment": "((∀ k, 0 ≤ h k) ∧ (∃ k, h k ≠ 0) ∧\n      (∀ k, 1 ≤ k → h k ^ 2 ≤ h (k - 1) * h (k + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$[x^m]\\bigl(H(\\mu+\\alpha;x)H(\\mu+\\beta;x)-H(\\mu;x)H(\\mu+\\alpha+\\beta;x)\\bigr)\\le0.$$",
+      "id": "all-coefficients-nonpositive",
+      "lean_fragment": "(Finset.sum (Finset.range (m + 1)) fun k =>\n      h k * h (m - k) *\n        (a k (μ + α) * a (m - k) (μ + β) -\n          a k μ * a (m - k) (μ + α + β))) ≤ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-66f4b037a56ca024693792015f15d0fac2d2a3f1",
+  "reading": {
+    "en": {
+      "contribution": "The target states that every coefficient of the generalized Turánian is nonpositive for the weighted series in equation (15), with arbitrary nonnegative real base parameter and shifts.",
+      "credit": "Dmitrii Karp and Yi Zhang posed the conjecture in 2023 and proved the restricted coefficientwise range in Theorem 4.3. TrureTuring's pinned Lean theorem gives the full log-convex clause.",
+      "motivation": "For constant unit weights, the unweighted Catalan-power series has the index law in Lemma 4.1. Conjecture 4.2 asks how the coefficient sign changes when the weights are log-convex.",
+      "statement": "Write $(t)_k$ for the rising factorial, with $(t)_0=1$. Define the formal series by\n\n$$a_k(t)=\\frac{(t)_{2k}}{(t+1)_k\\,k!},\\qquad H(t;x)=\\sum_{k\\ge0}h_k a_k(t)x^k.$$\n\nProve that every coefficient of its generalized Turánian is nonpositive. More precisely, for all $m=0,1,2,\\ldots$ and all $\\mu,\\alpha,\\beta\\ge0$, show\n\n$$[x^m]\\bigl(H(\\mu+\\alpha;x)H(\\mu+\\beta;x)-H(\\mu;x)H(\\mu+\\alpha+\\beta;x)\\bigr)\\le0.$$",
+      "title": "Karp–Zhang Conjecture 4.2 on Coefficientwise Log-Convexity of Catalan-Power Series"
+    },
+    "zh": {
+      "contribution": "对式 (15) 的加权级数，题目要求在任意非负实基参数与移位下，所有广义图兰差系数都非正。",
+      "credit": "Dmitrii Karp 与 Yi Zhang 于 2023 年提出该猜想，并在定理 4.3 中证明受限移位的逐系数结论。TrureTuring 固定提交中的 Lean 定理给出完整的对数凸分句。",
+      "motivation": "当权重恒为一时，卡特兰幂级数满足引理 4.1 的指数律。猜想 4.2 问对数凸权重如何决定图兰差系数的符号。",
+      "statement": "记 $(t)_k$ 为上升阶乘，约定 $(t)_0=1$。定义形式幂级数\n\n$$a_k(t)=\\frac{(t)_{2k}}{(t+1)_k\\,k!},\\qquad H(t;x)=\\sum_{k\\ge0}h_k a_k(t)x^k.$$\n\n证明其广义图兰差的每个系数都非正。具体而言，对任意 $m=0,1,2,\\ldots$ 和任意 $\\mu,\\alpha,\\beta\\ge0$，证明\n\n$$[x^m]\\bigl(H(\\mu+\\alpha;x)H(\\mu+\\beta;x)-H(\\mu;x)H(\\mu+\\alpha+\\beta;x)\\bigr)\\le0.$$",
+      "title": "Karp–Zhang 猜想 4.2 的对数凸分句：卡特兰幂级数的系数逐项对数凸性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-101752-248B-KarpZhangConjecture42CatalanPowerLogConvexity",
+  "review_scope": {
+    "boundary_cases": "Zero base or shifts are included. Degrees zero and one have zero Turánian coefficients. A sequence supported on {0} gives equality at every degree.",
+    "correspondence": {
+      "conclusion": "All natural-degree coefficients of the generalized Turánian are nonpositive.",
+      "correspondence": "The let-bound a is the coefficient kernel of (15) and Finset.range (m + 1) yields the Cauchy coefficient. The same h is used at all four parameter values. The ≤ 0 convention is the log-convex clause in §1.",
+      "definitions": "Equation (2) and the following paragraph in §1 give the generalized Turánian and the coefficientwise convention. Definition 1.1 and the next paragraph give the weight condition and rising factorial.",
+      "hypotheses": "One fixed nonnegative nontrivial sequence of reals with adjacent log-convex inequalities for k ≥ 1, together with nonnegative real μ, α and β.",
+      "reviewer": "site-review-2UGAUfpDbtZDP345HAdxsjiBzSFrA0CMej_KoCu3oeQ",
+      "scope": "All degrees and real shifts belong to the registered branch. The companion log-concave branch and the different series in Conjectures 3.8 and 5.2 have their own targets.",
+      "source_statement": "arXiv:2305.09029v3, §4, p. 8, Conjecture 4.2, log-convex branch, and equation (15). The conjecture is already present in the May 2023 v1."
+    },
+    "dependencies": "The target uses Mathlib real numbers, natural factorials, ascending Pochhammer polynomials, evaluation and finite sums. The supplied proof uses Result.result at TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "Natural indices and degrees including zero, real weights with the stated adjacent inequalities, and three real parameters in [0,∞). The series is formal.",
+    "nonvacuity": "Positive constant weights and nonzero singleton weights satisfy the source conditions. No convergence or growth condition enters the finite coefficient expression.",
+    "preparer": "site-publication-66f4b037a56ca024693792015f15d0fac2d2a3f1",
+    "reviewer": "site-review-2UGAUfpDbtZDP345HAdxsjiBzSFrA0CMej_KoCu3oeQ",
+    "source_sha256": "c369ed675bae051f6af64f511039f01ba6f9185bfde3f7e49294ec56d4ee11b2",
+    "target_digest": "4364715e369dbc985ae4287f3c0b7f226ce4299b83117f0aea6b22d33ebb0e2f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitrii Karp",
+      "Yi Zhang"
+    ],
+    "locator": "Dmitrii Karp and Yi Zhang, Log-concavity and log-convexity of series containing multiple Pochhammer symbols. arXiv:2305.09029v3, §4, Conjecture 4.2 (log-convex clause) and Eq. (15), p. 8. See §1, Eq. (2) and Definition 1.1, pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Karp and Zhang posed Conjecture 4.2 in 2023. Their Theorem 4.3 proves the coefficientwise sign for positive integer shifts with sum at most four. The cited TrureTuring theorem formally proves both clauses for all nonnegative real base parameters and shifts. Its second conjunct supplies the clause registered here.",
+    "revision": "66f4b037a56ca024693792015f15d0fac2d2a3f1",
+    "sha256": "c369ed675bae051f6af64f511039f01ba6f9185bfde3f7e49294ec56d4ee11b2"
+  },
+  "source_digest": "c369ed675bae051f6af64f511039f01ba6f9185bfde3f7e49294ec56d4ee11b2",
+  "sources": {
+    "README.md": {
+      "sha256": "c369ed675bae051f6af64f511039f01ba6f9185bfde3f7e49294ec56d4ee11b2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.RingTheory.Polynomial.Pochhammer\n\ndef wishpool_target_prop : Prop :=\n  let a := fun (k : ℕ) (t : ℝ) =>\n    (ascPochhammer ℝ (2 * k)).eval t /\n      ((ascPochhammer ℝ k).eval (t + 1) * (k.factorial : ℝ))\n  ∀ (h : ℕ → ℝ) (μ α β : ℝ) (m : ℕ),\n    0 ≤ μ → 0 ≤ α → 0 ≤ β →\n    ((∀ k, 0 ≤ h k) ∧ (∃ k, h k ≠ 0) ∧\n      (∀ k, 1 ≤ k → h k ^ 2 ≤ h (k - 1) * h (k + 1))) →\n    (Finset.sum (Finset.range (m + 1)) fun k =>\n      h k * h (m - k) *\n        (a k (μ + α) * a (m - k) (μ + β) -\n          a k μ * a (m - k) (μ + α + β))) ≤ 0\n",
+    "state": "preparing",
+    "target_digest": "4364715e369dbc985ae4287f3c0b7f226ce4299b83117f0aea6b22d33ebb0e2f"
+  },
+  "target_id": "proposition"
+}

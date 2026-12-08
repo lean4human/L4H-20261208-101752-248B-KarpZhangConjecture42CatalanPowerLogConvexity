@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two rising factorials and 0! give a_0(t) = 1. At t = 0 the numerator vanishes in positive degree and the denominator remains positive.",
+      "clause": "catalan-power-coefficients",
+      "conclusion": "Multiplication by h k gives the degree-k coefficient of the formal series in equation (15). Lean uses the literal rising-factorial quotient.",
+      "definitions": "Equation (15) gives a_k(t) = (t)_(2k) / ((t+1)_k k!). The section after Definition 1.1 gives the rising factorial and its value 1 at index zero.",
+      "dependencies": "Mathlib supplies ascPochhammer over the reals, polynomial evaluation and the natural factorial.",
+      "hypotheses": "Each evaluation parameter in the target is nonnegative by the three base and shift hypotheses. Every factor of (t+1)_k and k! is positive.",
+      "nonvacuity": "The coefficient formula is defined at every admissible parameter, including t = 0.",
+      "quantifiers": "The formal series starts at k = 0 and is defined for every real t ≥ 0.",
+      "scope_and_credit": "Dmitrii Karp and Yi Zhang specify this kernel in equation (15), §4, p. 8. Lemma 4.1 gives the Catalan-power identification for unit weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality at k = 1 uses h_0. The explicit definition permits h_0 > 0 with zero tail, where the series is constant and the claim is equality. The parenthetical about strict positivity following Definition 1.1 has this exception.",
+      "clause": "fixed-log-convex-weights",
+      "conclusion": "An admissible fixed h supplies the hypothesis for the coefficientwise nonpositive conclusion.",
+      "definitions": "The opening sentence and log-convex clause of Definition 1.1 give nonnegative, nontrivial real sequences with h_k² ≤ h_(k−1)h_(k+1). The paper defines ℕ to start at 1.",
+      "dependencies": "Definition 1.1, §1, p. 2 supplies the exact adjacent inequalities. Lean's 1 ≤ k guards natural subtraction.",
+      "hypotheses": "Nonnegative entries, an existential nonzero entry, and adjacent reversed inequalities are the three conjuncts. The identical h k and h (m−k) occur in both products.",
+      "nonvacuity": "The constant sequence h_k = 1 and the singleton sequence h_0 = 1, h_k = 0 for k ≥ 1 are both admissible.",
+      "quantifiers": "Each h : ℕ → ℝ is fixed across the four series evaluations. The adjacent inequalities hold at every positive integer.",
+      "scope_and_credit": "This is the log-convex branch of Karp and Zhang's definition. The log-concave branch introduces interval support and the opposite adjacent and coefficient signs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero shift cancels the products by the Cauchy sum symmetry. The constant coefficient is zero since a_0(t) = 1. The linear coefficient is zero since a_1(t) = t and (μ+α)+(μ+β) = μ+(μ+α+β). The formula includes μ = 0.",
+      "clause": "all-coefficients-nonpositive",
+      "conclusion": "Every coefficient of the generalized Turánian is ≤ 0, the coefficientwise log-convexity conclusion of Conjecture 4.2.",
+      "definitions": "Equation (2) gives the shifted product minus the base-times-total-shift product. The degree-m coefficient is the finite Cauchy sum over k = 0, …, m. This is the displayed δ_m expansion after Conjecture 4.2.",
+      "dependencies": "Equation (2), equation (15), the sign convention in §1, and the coefficient expansion in §4 determine the Lean expression and sign. The target imports Mathlib for finite sums, the reals and rising factorials.",
+      "hypotheses": "The parameters and both real shifts are nonnegative. The same admissible h weights all factors.",
+      "nonvacuity": "The h-conditions hold for h_k = 1, and both shifts can be positive and nonintegral. Every degree uses a finite sum.",
+      "quantifiers": "The outer binder covers all m : ℕ and all μ, α, β : ℝ with 0 ≤ μ, 0 ≤ α and 0 ≤ β.",
+      "scope_and_credit": "Karp and Zhang pose this in Conjecture 4.2, arXiv:2305.09029v3, p. 8. Theorem 4.3 gives the coefficientwise assertion for positive integer shifts with α+β ≤ 4. The pinned TrureTuring Result.result proves the universal log-convex implication in its second conjunct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "675414c36108ac16ac701239930f124878dcc7fba8a3c1cc54539c5e03ef679c",
+  "repository": "lean4human/L4H-20261208-101752-248B-KarpZhangConjecture42CatalanPowerLogConvexity",
+  "reviewer_operation": "site-review-2UGAUfpDbtZDP345HAdxsjiBzSFrA0CMej_KoCu3oeQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript, decoded bilingual publication and registered Lean target give the complete log-convex clause of Conjecture 4.2. The kernel is equation (15), the fixed sequence conditions are Definition 1.1, and equation (2) and the paragraph after it determine the sign and domains. Cauchy multiplication gives precisely the displayed finite coefficient sum. Theorem 4.3 addresses the coefficient sign for positive integer shifts with sum at most four and addresses the series-value sign for positive integer shifts. Karp and Zhang are the two authors in both v1 and v3 and in the 2024 journal record.",
+  "source_digest": "c369ed675bae051f6af64f511039f01ba6f9185bfde3f7e49294ec56d4ee11b2",
+  "target_id": "proposition"
+}
