@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-101752-248B-KarpZhangConjecture42CatalanPowerLogConvexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write $(t)_k$ for the rising factorial, with $(t)_0=1$. Define the formal series by\n\n$$a_k(t)=\\frac{(t)_{2k}}{(t+1)_k\\,k!},\\qquad H(t;x)=\\sum_{k\\ge0}h_k a_k(t)x^k.$$\n\nProve that every coefficient of its generalized Turánian is nonpositive. More precisely, for all $m=0,1,2,\\ldots$ and all $\\mu,\\alpha,\\beta\\ge0$, show\n\n$$[x^m]\\bigl(H(\\mu+\\alpha;x)H(\\mu+\\beta;x)-H(\\mu;x)H(\\mu+\\alpha+\\beta;x)\\bigr)\\le0.$$",
+          "title": "Karp–Zhang Conjecture 4.2 on Coefficientwise Log-Convexity of Catalan-Power Series",
+          "value": "The question asks whether weighting the Catalan-power series by a log-convex sequence forces the nonpositive Turánian sign at every degree for arbitrary nonnegative real shifts."
+        },
+        "zh": {
+          "statement": "记 $(t)_k$ 为上升阶乘，约定 $(t)_0=1$。定义形式幂级数\n\n$$a_k(t)=\\frac{(t)_{2k}}{(t+1)_k\\,k!},\\qquad H(t;x)=\\sum_{k\\ge0}h_k a_k(t)x^k.$$\n\n证明其广义图兰差的每个系数都非正。具体而言，对任意 $m=0,1,2,\\ldots$ 和任意 $\\mu,\\alpha,\\beta\\ge0$，证明\n\n$$[x^m]\\bigl(H(\\mu+\\alpha;x)H(\\mu+\\beta;x)-H(\\mu;x)H(\\mu+\\alpha+\\beta;x)\\bigr)\\le0.$$",
+          "title": "Karp–Zhang 猜想 4.2 的对数凸分句：卡特兰幂级数的系数逐项对数凸性",
+          "value": "本题问，用对数凸数列给卡特兰幂级数加权后，在任意非负实数移位下，广义图兰差的所有系数是否都非正。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dmitrii Karp",
+          "Yi Zhang"
+        ],
+        "locator": "Dmitrii Karp and Yi Zhang, Log-concavity and log-convexity of series containing multiple Pochhammer symbols. arXiv:2305.09029v3, §4, Conjecture 4.2 (log-convex clause) and Eq. (15), p. 8. See §1, Eq. (2) and Definition 1.1, pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Karp and Zhang posed Conjecture 4.2 in 2023. Their Theorem 4.3 proves the coefficientwise sign for positive integer shifts with sum at most four. The cited TrureTuring theorem formally proves both clauses for all nonnegative real base parameters and shifts. Its second conjunct supplies the clause registered here.",
+        "revision": "66f4b037a56ca024693792015f15d0fac2d2a3f1",
+        "sha256": "c369ed675bae051f6af64f511039f01ba6f9185bfde3f7e49294ec56d4ee11b2"
+      },
+      "state": "preparing",
+      "target_digest": "4364715e369dbc985ae4287f3c0b7f226ce4299b83117f0aea6b22d33ebb0e2f"
+    }
+  }
 }
