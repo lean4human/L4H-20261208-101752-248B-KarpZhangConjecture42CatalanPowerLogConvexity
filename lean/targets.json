@@ -24,6 +24,30 @@
           "value": "本题问，用对数凸数列给卡特兰幂级数加权后，在任意非负实数移位下，广义图兰差的所有系数是否都非正。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero base or shifts are included. Degrees zero and one have zero Turánian coefficients. A sequence supported on {0} gives equality at every degree.",
+        "correspondence": {
+          "conclusion": "All natural-degree coefficients of the generalized Turánian are nonpositive.",
+          "correspondence": "The let-bound a is the coefficient kernel of (15) and Finset.range (m + 1) yields the Cauchy coefficient. The same h is used at all four parameter values. The ≤ 0 convention is the log-convex clause in §1.",
+          "definitions": "Equation (2) and the following paragraph in §1 give the generalized Turánian and the coefficientwise convention. Definition 1.1 and the next paragraph give the weight condition and rising factorial.",
+          "hypotheses": "One fixed nonnegative nontrivial sequence of reals with adjacent log-convex inequalities for k ≥ 1, together with nonnegative real μ, α and β.",
+          "reviewer": "site-review-2UGAUfpDbtZDP345HAdxsjiBzSFrA0CMej_KoCu3oeQ",
+          "scope": "All degrees and real shifts belong to the registered branch. The companion log-concave branch and the different series in Conjectures 3.8 and 5.2 have their own targets.",
+          "source_statement": "arXiv:2305.09029v3, §4, p. 8, Conjecture 4.2, log-convex branch, and equation (15). The conjecture is already present in the May 2023 v1."
+        },
+        "dependencies": "The target uses Mathlib real numbers, natural factorials, ascending Pochhammer polynomials, evaluation and finite sums. The supplied proof uses Result.result at TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "Natural indices and degrees including zero, real weights with the stated adjacent inequalities, and three real parameters in [0,∞). The series is formal.",
+        "evidence": {
+          "audit_sha256": "b4cd6c0a3771ec49bc1cd4855bed2d0dd8a2df181f42dc232e020f1c1b395f36",
+          "owner_pull_request": 1,
+          "proposal_sha256": "675414c36108ac16ac701239930f124878dcc7fba8a3c1cc54539c5e03ef679c"
+        },
+        "nonvacuity": "Positive constant weights and nonzero singleton weights satisfy the source conditions. No convergence or growth condition enters the finite coefficient expression.",
+        "preparer": "site-publication-66f4b037a56ca024693792015f15d0fac2d2a3f1",
+        "reviewer": "site-review-2UGAUfpDbtZDP345HAdxsjiBzSFrA0CMej_KoCu3oeQ",
+        "source_sha256": "c369ed675bae051f6af64f511039f01ba6f9185bfde3f7e49294ec56d4ee11b2",
+        "target_digest": "4364715e369dbc985ae4287f3c0b7f226ce4299b83117f0aea6b22d33ebb0e2f"
+      },
       "source": {
         "authors": [
           "Dmitrii Karp",
@@ -35,7 +59,7 @@
         "revision": "66f4b037a56ca024693792015f15d0fac2d2a3f1",
         "sha256": "c369ed675bae051f6af64f511039f01ba6f9185bfde3f7e49294ec56d4ee11b2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4364715e369dbc985ae4287f3c0b7f226ce4299b83117f0aea6b22d33ebb0e2f"
     }
   }
